@@ -5,7 +5,7 @@ from typing import AsyncIterator, Optional, Dict, Any
 import httpx
 from openai import AsyncOpenAI
 
-from models import OpenAIRequest, OpenAIResponse
+from .models import OpenAIRequest, OpenAIResponse
 
 
 class OpenAIProxy:

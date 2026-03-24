@@ -11,32 +11,54 @@
 - 正确处理系统提示词
 - 兼容 Claude SDK 和 Claude Code
 
+## 安装
+
+### 从 PyPI 安装（推荐）
+
+```bash
+pip install claude2openai
+```
+
+### 从源码安装
+
+```bash
+git clone https://github.com/yourname/claude2openai.git
+cd claude2openai
+pip install -e .
+```
+
 ## 快速开始
 
-### 1. 安装依赖
+### 1. 配置环境变量
 
 ```bash
-pip install -r requirements.txt
+export OPENAI_API_KEY=your-api-key-here
+# 可选：自定义 OpenAI 兼容 API 地址
+export OPENAI_BASE_URL=https://api.openai.com
 ```
 
-### 2. 配置环境变量
+### 2. 启动服务
 
 ```bash
-cp .env.example .env
-# 编辑 .env 文件，设置 OPENAI_API_KEY 和 OPENAI_BASE_URL
+# 使用命令行工具
+claude2openai
+
+# 指定端口
+claude2openai --port 3000
+
+# 开发模式（自动重载）
+claude2openai --reload
 ```
 
-### 3. 启动服务
+或使用环境变量：
 
 ```bash
-# 直接启动
-python run.py
-
-# 或使用 uvicorn
-uvicorn main:app --host 0.0.0.0 --port 8000
+export HOST=0.0.0.0
+export PORT=8000
+claude2openai
 ```
 
-### 4. 使用示例
+### 3. 使用示例
 
 #### Python (Claude SDK / Anthropic SDK)
 
@@ -104,6 +126,20 @@ export ANTHROPIC_BASE_URL=http://localhost:8000
 
 然后正常使用 Claude Code 即可。
 
+## 命令行选项
+
+```
+usage: claude2openai [-h] [--host HOST] [--port PORT] [--reload] [--version]
+
+Claude to OpenAI API Proxy - Convert Claude API requests to OpenAI compatible API
+
+options:
+  --host HOST         Host to bind the server to (default: 0.0.0.0)
+  --port PORT         Port to bind the server to (default: 8000)
+  --reload            Enable auto-reload for development
+  --version           Show version and exit
+```
+
 ## API 端点
 
 | 端点 | 方法 | 描述 |
@@ -122,25 +158,7 @@ export ANTHROPIC_BASE_URL=http://localhost:8000
 | claude-3-5-sonnet-* | gpt-4o |
 | claude-3-5-haiku-* | gpt-4o-mini |
 
-你也可以在 `converter.py` 中自定义映射。
-
-## 项目结构
-
-```
-openai2claude/
-├── main.py              # FastAPI 主服务
-├── proxy.py             # OpenAI API 客户端
-├── converter.py         # 格式转换器
-├── run.py               # 启动脚本
-├── models/
-│   ├── __init__.py
-│   ├── openai_models.py # OpenAI 数据模型
-│   └── claude_models.py # Claude 数据模型
-├── examples/
-│   └── client.py        # 示例客户端
-├── requirements.txt
-└── .env.example
-```
+你也可以通过修改源码中的 `MODEL_MAPPING` 自定义映射。
 
 ## 环境变量
 
@@ -168,3 +186,21 @@ openai2claude/
 2. **max_tokens**: Claude API 要求此参数，会直接传递给 OpenAI
 3. **系统提示词**: Claude 的 `system` 参数会被转换为 OpenAI 的 system 消息
 4. **图片支持**: 支持 Base64 编码的图片格式转换
+
+## 开发
+
+```bash
+# 克隆仓库
+git clone https://github.com/yourname/claude2openai.git
+cd claude2openai
+
+# 安装开发依赖
+pip install -e ".[dev]"
+
+# 运行开发服务器
+claude2openai --reload
+```
+
+## License
+
+MIT

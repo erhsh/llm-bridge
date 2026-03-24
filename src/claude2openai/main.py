@@ -9,8 +9,8 @@ from fastapi import FastAPI, HTTPException, Header, Request
 from fastapi.responses import StreamingResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-from models import ClaudeRequest, ClaudeResponse, OpenAIStreamResponse
-from converter import (
+from .models import ClaudeRequest, ClaudeResponse, OpenAIStreamResponse
+from .converter import (
     convert_claude_request_to_openai,
     convert_openai_response_to_claude,
     convert_openai_stream_to_claude,
@@ -18,7 +18,7 @@ from converter import (
     format_sse_done,
     StreamChunk,
 )
-from proxy import OpenAIProxy
+from .proxy import OpenAIProxy
 
 
 # 全局代理客户端
@@ -263,7 +263,7 @@ async def stream_claude_response(
 @app.get("/v1/models")
 async def list_models():
     """列出可用模型"""
-    from converter import MODEL_MAPPING
+    from .converter import MODEL_MAPPING
 
     models = []
     seen = set()
