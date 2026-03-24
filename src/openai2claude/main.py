@@ -9,13 +9,11 @@ from fastapi import FastAPI, HTTPException, Header, Request
 from fastapi.responses import StreamingResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-from .models import ClaudeRequest, ClaudeResponse, OpenAIStreamResponse
+from .models import ClaudeRequest, ClaudeResponse
 from .converter import (
     convert_claude_request_to_openai,
     convert_openai_response_to_claude,
-    convert_openai_stream_to_claude,
     format_sse,
-    format_sse_done,
     StreamChunk,
 )
 from .proxy import OpenAIProxy

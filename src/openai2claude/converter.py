@@ -2,7 +2,7 @@
 import time
 import uuid
 import json
-from typing import List, Dict, Any, Optional, AsyncIterator
+from typing import List, Dict, Any, Optional
 
 from .models import (
     ClaudeContent,
@@ -317,69 +317,3 @@ class StreamChunk:
         return {
             "type": "message_stop",
         }
-
-
-async def convert_openai_stream_to_claude(
-    stream: AsyncIterator[dict],
-    model: str,
-) -> AsyncIterator[str]:
-    """将 OpenAI 流式响应转换为 Claude 流式响应"""
-    response_id = f"msg_{uuid.uuid4().hex[:24]}"
-    chunk = StreamChunk(response_id, model)
-
-    first_chunk_sent = False
-    content_block_started = False
-    output_tokens = 0
-
-    async for event in stream:
-        # 发送 message_start（仅第一次）
-        if not first_chunk_sent:
-            message_start = chunk.create_message_start()
-            yield format_sse(json.dumps(message_start))
-            first_chunk_sent = True
-
-        # 处理内容
-        if event.get("choices"):
-            choice = event["choices"][0]
-            delta = choice.get("delta", {})
-
-            # 发送 content_block_start（仅第一次有内容时）
-            content = delta.get("content")
-            if content and not content_block_started:
-                block_start = chunk.create_content_block_start()
-                yield format_sse(json.dumps(block_start))
-                content_block_started = True
-
-            # 发送内容增量
-            if content:
-                block_delta = chunk.create_content_block_delta(content)
-                yield format_sse(json.dumps(block_delta))
-                output_tokens += 1  # 近似计数
-
-            # 处理结束
-            finish_reason = choice.get("finish_reason")
-            if finish_reason:
-                # 发送 content_block_stop
-                if content_block_started:
-                    block_stop = chunk.create_content_block_stop()
-                    yield format_sse(json.dumps(block_stop))
-
-                # 发送 message_delta
-                message_delta = chunk.create_message_delta(finish_reason, output_tokens)
-                yield format_sse(json.dumps(message_delta))
-
-                # 发送 message_stop
-                message_stop = chunk.create_message_stop()
-                yield format_sse(json.dumps(message_stop))
-
-    # 确保发送结束事件
-    if first_chunk_sent and not any(event.get("choices", [{}])[0].get("finish_reason") async for event in stream):
-        if content_block_started:
-            block_stop = chunk.create_content_block_stop()
-            yield format_sse(json.dumps(block_stop))
-
-        message_delta = chunk.create_message_delta(None, output_tokens)
-        yield format_sse(json.dumps(message_delta))
-
-        message_stop = chunk.create_message_stop()
-        yield format_sse(json.dumps(message_stop))

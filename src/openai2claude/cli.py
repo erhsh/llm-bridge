@@ -15,10 +15,11 @@ Examples:
   openai2claude                                    # Start server on default port 8000
   openai2claude --port 3000                        # Start server on port 3000
   openai2claude --host 127.0.0.1 --port 8080       # Start on specific host and port
-  OPENAI_API_KEY=sk-xxx openai2claude              # Start with API key from environment
+  openai2claude --api-key sk-xxx                   # Start with API key
+  openai2claude --base-url https://api.deepseek.com  # Use custom OpenAI compatible API
 
 Environment Variables:
-  OPENAI_API_KEY      OpenAI API key (required)
+  OPENAI_API_KEY      OpenAI API key (required, or use --api-key)
   OPENAI_BASE_URL     OpenAI compatible API base URL (default: https://api.openai.com)
   HOST                Server host (default: 0.0.0.0)
   PORT                Server port (default: 8000)
@@ -37,6 +38,18 @@ Environment Variables:
         help="Port to bind the server to (default: 8000)",
     )
     parser.add_argument(
+        "--api-key",
+        type=str,
+        default=os.environ.get("OPENAI_API_KEY", ""),
+        help="OpenAI API key (default: from OPENAI_API_KEY env var)",
+    )
+    parser.add_argument(
+        "--base-url",
+        type=str,
+        default=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com"),
+        help="OpenAI compatible API base URL (default: https://api.openai.com)",
+    )
+    parser.add_argument(
         "--reload",
         action="store_true",
         help="Enable auto-reload for development",
@@ -49,9 +62,16 @@ Environment Variables:
 
     args = parser.parse_args()
 
+    # Set environment variables from command line args (command line takes priority)
+    if args.api_key:
+        os.environ["OPENAI_API_KEY"] = args.api_key
+    if args.base_url:
+        os.environ["OPENAI_BASE_URL"] = args.base_url
+
     # Check for API key
     if not os.environ.get("OPENAI_API_KEY"):
-        print("Warning: OPENAI_API_KEY environment variable is not set.", file=sys.stderr)
+        print("Warning: OPENAI_API_KEY is not set.", file=sys.stderr)
+        print("Set it via --api-key or OPENAI_API_KEY environment variable.", file=sys.stderr)
         print("The server will start but API calls will fail without an API key.", file=sys.stderr)
 
     # Import and run

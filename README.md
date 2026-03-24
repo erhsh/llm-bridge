@@ -22,7 +22,7 @@ pip install openai2claude
 ### 从源码安装
 
 ```bash
-git clone https://github.com/yourname/openai2claude.git
+git clone https://github.com/erhsh/llm-bridge.git
 cd openai2claude
 pip install -e .
 ```
@@ -129,15 +129,31 @@ export ANTHROPIC_BASE_URL=http://localhost:8000
 ## 命令行选项
 
 ```
-usage: openai2claude [-h] [--host HOST] [--port PORT] [--reload] [--version]
+usage: openai2claude [-h] [--host HOST] [--port PORT] [--api-key API_KEY] [--base-url BASE_URL] [--reload] [--version]
 
 Claude to OpenAI API Proxy - Convert Claude API requests to OpenAI compatible API
 
 options:
   --host HOST         Host to bind the server to (default: 0.0.0.0)
   --port PORT         Port to bind the server to (default: 8000)
+  --api-key API_KEY   OpenAI API key (default: from OPENAI_API_KEY env var)
+  --base-url BASE_URL OpenAI compatible API base URL (default: https://api.openai.com)
   --reload            Enable auto-reload for development
   --version           Show version and exit
+```
+
+示例：
+
+```bash
+# 使用命令行参数配置
+openai2claude --api-key sk-xxx --base-url https://api.deepseek.com
+
+# 指定端口和 API
+openai2claude --port 3000 --api-key sk-xxx --base-url https://api.openai.com
+
+# 混合使用：命令行参数优先级高于环境变量
+export OPENAI_API_KEY=sk-xxx
+openai2claude --base-url https://api.deepseek.com  # 使用环境变量的 key，命令行的 URL
 ```
 
 ## API 端点
@@ -191,7 +207,7 @@ options:
 
 ```bash
 # 克隆仓库
-git clone https://github.com/yourname/openai2claude.git
+git clone https://github.com/erhsh/llm-bridge.git
 cd openai2claude
 
 # 安装开发依赖

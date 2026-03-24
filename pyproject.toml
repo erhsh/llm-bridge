@@ -7,16 +7,15 @@ name = "openai2claude"
 version = "0.1.0"
 description = "A proxy that converts Claude API requests to OpenAI compatible API"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 requires-python = ">=3.9"
 authors = [
-    {name = "Claude2OpenAI"}
+    {name = "erhsh"}
 ]
 keywords = ["claude", "openai", "proxy", "api"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
@@ -43,8 +42,8 @@ dev = [
 openai2claude = "openai2claude.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/yourname/openai2claude"
-Repository = "https://github.com/yourname/openai2claude"
+Homepage = "https://github.com/erhsh/llm-bridge"
+Repository = "https://github.com/erhsh/llm-bridge"
 
 [tool.setuptools.packages.find]
 where = ["src"]
