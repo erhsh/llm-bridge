@@ -1,4 +1,4 @@
-# Claude to OpenAI API Proxy
+# OpenAI to Claude API Proxy
 
 将 Claude Code API 格式转换为 OpenAI API 格式的代理服务。让你的 OpenAI 兼容服务可以被 Claude Code 使用。
 
@@ -16,14 +16,14 @@
 ### 从 PyPI 安装（推荐）
 
 ```bash
-pip install claude2openai
+pip install openai2claude
 ```
 
 ### 从源码安装
 
 ```bash
-git clone https://github.com/yourname/claude2openai.git
-cd claude2openai
+git clone https://github.com/yourname/openai2claude.git
+cd openai2claude
 pip install -e .
 ```
 
@@ -41,13 +41,13 @@ export OPENAI_BASE_URL=https://api.openai.com
 
 ```bash
 # 使用命令行工具
-claude2openai
+openai2claude
 
 # 指定端口
-claude2openai --port 3000
+openai2claude --port 3000
 
 # 开发模式（自动重载）
-claude2openai --reload
+openai2claude --reload
 ```
 
 或使用环境变量：
@@ -55,7 +55,7 @@ claude2openai --reload
 ```bash
 export HOST=0.0.0.0
 export PORT=8000
-claude2openai
+openai2claude
 ```
 
 ### 3. 使用示例
@@ -129,7 +129,7 @@ export ANTHROPIC_BASE_URL=http://localhost:8000
 ## 命令行选项
 
 ```
-usage: claude2openai [-h] [--host HOST] [--port PORT] [--reload] [--version]
+usage: openai2claude [-h] [--host HOST] [--port PORT] [--reload] [--version]
 
 Claude to OpenAI API Proxy - Convert Claude API requests to OpenAI compatible API
 
@@ -191,14 +191,14 @@ options:
 
 ```bash
 # 克隆仓库
-git clone https://github.com/yourname/claude2openai.git
-cd claude2openai
+git clone https://github.com/yourname/openai2claude.git
+cd openai2claude
 
 # 安装开发依赖
 pip install -e ".[dev]"
 
 # 运行开发服务器
-claude2openai --reload
+openai2claude --reload
 ```
 
 ## License

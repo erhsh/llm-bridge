@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "claude2openai"
+name = "openai2claude"
 version = "0.1.0"
 description = "A proxy that converts Claude API requests to OpenAI compatible API"
 readme = "README.md"
@@ -40,14 +40,14 @@ dev = [
 ]
 
 [project.scripts]
-claude2openai = "claude2openai.cli:main"
+openai2claude = "openai2claude.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/yourname/claude2openai"
-Repository = "https://github.com/yourname/claude2openai"
+Homepage = "https://github.com/yourname/openai2claude"
+Repository = "https://github.com/yourname/openai2claude"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-claude2openai = ["py.typed"]
+openai2claude = ["py.typed"]

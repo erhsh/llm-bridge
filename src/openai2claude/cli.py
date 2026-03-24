@@ -1,4 +1,4 @@
-"""Command line interface for claude2openai"""
+"""Command line interface for openai2claude"""
 import argparse
 import os
 import sys
@@ -7,15 +7,15 @@ import sys
 def main():
     """Main entry point for the CLI"""
     parser = argparse.ArgumentParser(
-        prog="claude2openai",
+        prog="openai2claude",
         description="Claude to OpenAI API Proxy - Convert Claude API requests to OpenAI compatible API",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  claude2openai                                    # Start server on default port 8000
-  claude2openai --port 3000                        # Start server on port 3000
-  claude2openai --host 127.0.0.1 --port 8080       # Start on specific host and port
-  OPENAI_API_KEY=sk-xxx claude2openai              # Start with API key from environment
+  openai2claude                                    # Start server on default port 8000
+  openai2claude --port 3000                        # Start server on port 3000
+  openai2claude --host 127.0.0.1 --port 8080       # Start on specific host and port
+  OPENAI_API_KEY=sk-xxx openai2claude              # Start with API key from environment
 
 Environment Variables:
   OPENAI_API_KEY      OpenAI API key (required)
@@ -68,7 +68,7 @@ Environment Variables:
     print(f"  - GET  http://{args.host}:{args.port}/health")
 
     uvicorn.run(
-        "claude2openai.main:app",
+        "openai2claude.main:app",
         host=args.host,
         port=args.port,
         reload=args.reload,
